@@ -13,8 +13,7 @@ export default(sequelize, DataTypes) => {
     airplaneId:{ type: DataTypes.INTEGER, allowNull: false },
     row:{ type: DataTypes.INTEGER, allowNull: false },
     col: { type: DataTypes.STRING, allowNull: false},
-    class: { type: DataTypes.ENUM, values: ['business', 'economy', 'premium-economy', 'first-class'] },
-    defaultValue: 'economy'
+    class: { type: DataTypes.ENUM, values: ['business', 'economy', 'premium-economy', 'first-class'], defaultValue: 'economy', allowNull: false },
   }, {
     sequelize,
     modelName: 'Seat',

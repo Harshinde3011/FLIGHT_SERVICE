@@ -71,3 +71,14 @@ after that just go inside src folder and modify in config/config.json
  ```
 
 `associate is a method where we define relationships between Sequelize models. It is automatically called after all models are initialized, so we can safely reference other models and set up associations like hasMany, belongsTo, etc.`
+
+- After updating fields from model
+  ```
+  npx sequelize db:migrate
+  npx sequelize db:migrate:undo
+  ```
+- To generate seed
+  ```
+  npx sequelize seed:generate --name add-seats
+  npx sequelize db:seed --seed add-seats.js <give complete file name>
+  ```

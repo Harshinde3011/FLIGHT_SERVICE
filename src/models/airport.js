@@ -4,16 +4,21 @@ import { Model } from "sequelize";
 export default(sequelize, DataTypes) => {
   class Airport extends Model {
     /**
-     * Helper method for defining associations.
-     * This method is not a part of Sequelize lifecycle.
-     * The `models/index` file will call this method automatically.
+     * Put model relationships here so Sequelize can connect the models
+     * after all of them have been loaded. The `models/index` file calls
+     * this method automatically; use it when you need to define associations.
      */
     static associate(models) {
+      // Use belongsTo when this model holds the foreign key. Each airport
+      // stores a cityId, so an airport belongs to one city.
       this.belongsTo(models.City, {
         foreignKey: 'cityId',
         onDelete: 'CASCADE'
       });
 
+      // Use hasMany when the other model holds the foreign key. Flights store
+      // an arrivalAirportId, so one airport can be the arrival airport for
+      // many flights. `as` gives this relationship a readable name in queries.
       this.hasMany(models.Flight, {
         as: 'arrivals',
         foreignKey: 'arrivalAirportId',
@@ -21,6 +26,9 @@ export default(sequelize, DataTypes) => {
         onDelete: 'CASCADE'
       });
 
+      // This is another hasMany relationship: flights store a
+      // departureAirportId, so one airport can be the departure airport for
+      // many flights. The alias distinguishes it from the arrivals above.
       this.hasMany(models.Flight, {
         as: 'departures',
         foreignKey: 'departureAirportId',
